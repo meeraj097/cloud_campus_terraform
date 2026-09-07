@@ -8,8 +8,8 @@ module "vpc" {
 
 
 module "security-group" {
-  source                        = "../../modules/security-group"
-  vpc_id                        = module.vpc.vpc_id
+  source = "../../modules/security-group"
+  vpc_id = module.vpc.vpc_id
 }
 
 module "rds" {
@@ -82,7 +82,7 @@ module "jenkins_iam" {
 }
 
 module "route53" {
-  source = "../../modules/route53"
+  source      = "../../modules/route53"
   domain_name = "mybanking.shop"
   environment = var.environment
 }
@@ -97,12 +97,13 @@ module "route53" {
 
 
 module "acm" {
-  source = "../../modules/acm"
-    domain_name    = "mybanking.shop"
-    hosted_zone_id = module.route53.route53_zone_id
+  source         = "../../modules/acm"
+  domain_name    = "mybanking.shop"
+  hosted_zone_id = module.route53.route53_zone_id
 
-    environment = var.environment
+  environment = var.environment
 }
+
 
 module "external_dns_iam" {
   source = "../../modules/external-dns-iam"
