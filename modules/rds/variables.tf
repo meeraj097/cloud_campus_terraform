@@ -24,3 +24,17 @@ variable "username" {
   type        = string
   default     = "cloudcampus"
 }
+
+variable "backup_retention_days" {
+  type    = number
+  default = 1
+  validation {
+    condition     = var.backup_retention_days >= 1 && var.backup_retention_days <= 35 && floor(var.backup_retention_days) == var.backup_retention_days
+    error_message = "Specify a whole number of days between 1 and 35."
+  }
+}
+
+variable "deletion_protection" {
+  type    = bool
+  default = false
+}

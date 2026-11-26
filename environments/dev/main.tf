@@ -19,6 +19,9 @@ module "rds" {
   private_data_subnet_ids = module.vpc.private_data_subnet_ids
   security_group_id       = module.security-group.rds_sg_id
 
+  backup_retention_days = var.backup_retention_days
+  deletion_protection   = var.deletion_protection
+
   db_name  = "cloudcampus"
   username = "cloudcampus"
 }
@@ -77,13 +80,13 @@ module "jenkins_iam" {
 
   environment         = var.environment
   aws_region          = "us-west-2"
-  account_id          = "541227054167"
-  jenkins_instance_id = "i-0f8aae14e2ddf66c5"
+  account_id          = data.aws_caller_identity.current.account_id
+  jenkins_instance_id = var.jenkins_instance_id
 }
 
 module "route53" {
   source      = "../../modules/route53"
-  domain_name = "mybanking.shop"
+  domain_name = var.domain_name
   environment = var.environment
 }
 
@@ -98,7 +101,7 @@ module "route53" {
 
 module "acm" {
   source         = "../../modules/acm"
-  domain_name    = "mybanking.shop"
+  domain_name    = var.domain_name
   hosted_zone_id = module.route53.route53_zone_id
 
   environment = var.environment
@@ -121,3 +124,5 @@ module "external_dns_iam" {
   hosted_zone_id = module.route53.route53_zone_id
 }
 
+ 
+data "aws_caller_identity" "current" {}

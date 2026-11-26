@@ -1,0 +1,4 @@
+domain_name           = "campus.example.org"
+jenkins_instance_id   = "i-replace-with-your-instance"
+backup_retention_days = 7
+deletion_protection   = true

@@ -33,9 +33,9 @@ resource "aws_db_instance" "this" {
 
   publicly_accessible = false
 
-  backup_retention_period = 1
+  backup_retention_period = var.backup_retention_days
   skip_final_snapshot     = true
-  deletion_protection     = false
+  deletion_protection     = var.deletion_protection
 
   tags = {
     Name        = "${var.environment}-cloudcampus-postgres"

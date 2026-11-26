@@ -1,0 +1,21 @@
+name: Validate Terraform
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        root: [terraform-bootstrap, environments/dev, environments/argocd-dev, environments/argocd-bootstrap]
+    defaults:
+      run:
+        working-directory: ${{ matrix.root }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.15.0"
+      - run: terraform init -backend=false -input=false -lockfile=readonly
+      - run: terraform validate
